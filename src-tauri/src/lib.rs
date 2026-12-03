@@ -393,13 +393,10 @@ pub fn run() {
     };
 
     let builder = tauri::Builder::default();
-    // Windows runs as many copies as are started, and only the first holds
-    // the dictation key. A second start opens Settings in the first and
-    // ends. Must be the first plugin, so nothing else runs before the check.
-    #[cfg(windows)]
-    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-        eprintln!("Started again while already running: opening Settings instead.");
-        open_settings_window(app);
+    // A second start ends silently. Must be the first plugin.
+    #[cfg(any(windows, target_os = "linux"))]
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|_app, _args, _cwd| {
+        eprintln!("Started again while already running: the second start exits.");
     }));
     builder
         .plugin(tauri_plugin_opener::init())
