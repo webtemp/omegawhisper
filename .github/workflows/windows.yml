@@ -31,6 +31,8 @@ jobs:
       - uses: ilammy/msvc-dev-cmd@v1
       # Newer cargo nests build dirs one level deeper and ort-sys rc.12 then copies its DLLs to a missing folder.
       - uses: dtolnay/rust-toolchain@1.96.0
+        with:
+          components: clippy
       - uses: Swatinem/rust-cache@v2
         with:
           # The cache ignores CARGO_TARGET_DIR; this resolves to D:\a\t.
