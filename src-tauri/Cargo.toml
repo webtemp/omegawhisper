@@ -76,6 +76,7 @@ gtk-layer-shell = { version = "0.8", features = ["v0_6"] }
 [target.'cfg(any(target_os = "linux", target_os = "windows"))'.dependencies]
 # Whisper on the GPU through Vulkan.
 transcribe-rs = { version = "0.3", features = ["whisper-vulkan"] }
+tauri-plugin-single-instance = "2"
 
 [target.'cfg(unix)'.dependencies]
 # The D-Bus service and the `transcribe toggle` CLI that calls it.
@@ -93,7 +94,6 @@ windows-sys = { version = "0.61", features = [
 ] }
 # The clipboard for the paste fallback, the same crate as on Linux.
 arboard = "3"
-tauri-plugin-single-instance = "2"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 # Posts typed text as Unicode key events. Version matches the copy Tauri
