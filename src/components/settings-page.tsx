@@ -773,7 +773,7 @@ export function SettingsPage() {
             {/* Model list */}
             <div className="space-y-2">
               {availableModels
-                .filter(model => showAllModels || model.status === "downloaded" || ["moonshine-base", "parakeet-v3-int8", "whisper-small"].includes(model.id))
+                .filter(model => showAllModels || model.status === "downloaded" || ["moonshine-base", "parakeet-ultra-int8", "whisper-small"].includes(model.id))
                 .map(model => {
                   const isDownloading = downloadingModels.has(model.id);
                   const progress = downloadProgress[model.id];

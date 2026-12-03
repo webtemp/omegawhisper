@@ -71,6 +71,33 @@ impl ModelInfo {
                 url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-q8_0.bin",
                 size_bytes: 1_656_000_000,
             }],
+            "parakeet-ultra-int8" => vec![
+                ModelFile {
+                    filename: "encoder-model.int8.onnx",
+                    url: "https://huggingface.co/Olicorne/parakeet-tdt-0.6b-v3-ultra-onnx/resolve/main/int8/encoder-model.int8.onnx",
+                    size_bytes: 649_431_593,
+                },
+                ModelFile {
+                    filename: "decoder_joint-model.int8.onnx",
+                    url: "https://huggingface.co/Olicorne/parakeet-tdt-0.6b-v3-ultra-onnx/resolve/main/int8/decoder_joint-model.int8.onnx",
+                    size_bytes: 18_203_490,
+                },
+                ModelFile {
+                    filename: "nemo128.onnx",
+                    url: "https://huggingface.co/Olicorne/parakeet-tdt-0.6b-v3-ultra-onnx/resolve/main/nemo128.onnx",
+                    size_bytes: 139_764,
+                },
+                ModelFile {
+                    filename: "vocab.txt",
+                    url: "https://huggingface.co/Olicorne/parakeet-tdt-0.6b-v3-ultra-onnx/resolve/main/vocab.txt",
+                    size_bytes: 93_939,
+                },
+                ModelFile {
+                    filename: "config.json",
+                    url: "https://huggingface.co/Olicorne/parakeet-tdt-0.6b-v3-ultra-onnx/resolve/main/config.json",
+                    size_bytes: 97,
+                },
+            ],
             "parakeet-v3-int8" => vec![
                 ModelFile {
                     filename: "encoder-model.int8.onnx",
@@ -210,9 +237,19 @@ pub static AVAILABLE_MODELS: &[ModelInfo] = &[
         speed_score: 0.4,
     },
     ModelInfo {
+        id: "parakeet-ultra-int8",
+        name: "Parakeet Ultra (int8)",
+        description: "Parakeet V3 post-trained by Moondream: 25 European languages, better in noise and on long recordings. Fast.",
+        engine_type: EngineType::Parakeet,
+        total_size_bytes: 667_868_883,
+        is_directory: true,
+        accuracy_score: 0.94,
+        speed_score: 0.85,
+    },
+    ModelInfo {
         id: "parakeet-v3-int8",
         name: "Parakeet V3 (int8)",
-        description: "English only. Fast and highly accurate.",
+        description: "25 European languages. Fast and highly accurate.",
         engine_type: EngineType::Parakeet,
         total_size_bytes: 670_000_000,
         is_directory: true,
